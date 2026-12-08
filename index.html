@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shipment Tracking | Bangladesh to Florida</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#142033;--muted:#718096;--blue:#2563eb;--line:#dbe4f0;--green:#16a36a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--ink)}
+.wrap{max-width:900px;margin:40px auto;padding:0 18px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.brand{font-weight:800;letter-spacing:.08em;font-size:13px;color:#334155}.pill{font-size:12px;color:#1756bd;background:#e8f0ff;padding:8px 12px;border-radius:99px;font-weight:700}
+.card{background:var(--card);border:1px solid #e5ebf3;border-radius:20px;padding:26px;box-shadow:0 12px 35px #1d355710}
+h1{font-size:clamp(24px,4vw,34px);margin:0 0 8px}.sub{color:var(--muted);margin:0}
+.route{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;margin:28px 0}
+.city small{display:block;color:var(--muted);font-size:11px;letter-spacing:.12em;font-weight:800;margin-bottom:7px}
+.city strong{font-size:19px}.city:last-child{text-align:right}.plane{font-size:23px;color:var(--blue);animation:fly 2.5s ease-in-out infinite}
+@keyframes fly{0%,100%{transform:translateX(-5px)}50%{transform:translateX(5px)}}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.metric{background:#f7f9fc;border-radius:13px;padding:14px}.metric span{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}.metric b{font-size:15px}
+.progress-head{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:700;margin:25px 0 10px}
+.track{height:9px;background:#e8edf5;border-radius:20px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#2563eb,#55a4ff);border-radius:20px;transition:width 1.2s ease}
+.timeline{margin-top:26px}.step{display:grid;grid-template-columns:30px 1fr auto;gap:13px;position:relative;padding:0 0 25px;opacity:.48;transition:opacity .6s}
+.step:not(:last-child):before{content:"";position:absolute;left:14px;top:29px;width:2px;height:calc(100% - 23px);background:var(--line)}
+.dot{width:29px;height:29px;border-radius:50%;border:2px solid #cbd5e1;background:#fff;display:grid;place-items:center;font-size:12px;z-index:1}
+.step.done,.step.active{opacity:1}.step.done .dot{background:#e9f8f1;border-color:#80d3ad;color:var(--green)}.step.active .dot{border-color:var(--blue);color:var(--blue);box-shadow:0 0 0 5px #eaf1ff}
+.step h3{font-size:14px;margin:2px 0 4px}.step p{font-size:12px;color:var(--muted);margin:0;line-height:1.5}.when{font-size:11px;color:var(--muted);white-space:nowrap;padding-top:6px}
+.note{border-top:1px solid #edf1f6;margin-top:8px;padding-top:15px;color:var(--muted);font-size:11px;line-height:1.5}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}.btn.secondary{background:#edf2f8;color:#334155}
+@media(max-width:600px){.wrap{margin:20px auto}.card{padding:19px}.metrics{grid-template-columns:1fr 1fr}.metric:last-child{grid-column:span 2}.when{font-size:10px}.route{gap:8px}.city strong{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand">GLOBAL SHIPMENT PORTAL</div><div class="pill">INTERNATIONAL SHIPMENT</div></div>
+  <main class="card">
+    <h1>Shipment Tracking</h1>
+    <p class="sub">Tracking reference: <strong>BD-FL-041226</strong></p>
+    <div class="route">
+      <div class="city"><small>ORIGIN</small><strong>🇧🇩 Bangladesh</strong></div>
+      <div class="plane">✈</div>
+      <div class="city"><small>DESTINATION</small><strong>🇺🇸 Florida, USA</strong></div>
+    </div>
+    <div class="metrics">
+      <div class="metric"><span>Shipment date</span><b>December 4, 2026</b></div>
+      <div class="metric"><span>Estimated transit</span><b>15 days</b></div>
+      <div class="metric"><span>Estimated delivery</span><b>December 19, 2026</b></div>
+    </div>
+    <div class="progress-head"><span>Shipment progress</span><span id="percent">Loading…</span></div>
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <section class="timeline" id="timeline">
+      <div class="step"><div class="dot">1</div><div><h3>Shipment Picked Up</h3><p>Package collected from the sender in Bangladesh.</p></div><div class="when">Dec 4</div></div>
+      <div class="step"><div class="dot">2</div><div><h3>Origin Facility Processing</h3><p>Shipment received and processed at the origin facility.</p></div><div class="when">Dec 5</div></div>
+      <div class="step"><div class="dot">3</div><div><h3>Export Documentation</h3><p>Export paperwork prepared for international dispatch.</p></div><div class="when">Dec 6</div></div>
+      <div class="step"><div class="dot">4</div><div><h3>Departed Origin Country</h3><p>Shipment handed over for international transportation.</p></div><div class="when">Dec 7–9</div></div>
+      <div class="step"><div class="dot">5</div><div><h3>International Transit</h3><p>Shipment moving through the international transit network.</p></div><div class="when">Dec 10–12</div></div>
+      <div class="step"><div class="dot">6</div><div><h3>Arrived in the United States</h3><p>Shipment received at the US entry facility.</p></div><div class="when">Dec 13–14</div></div>
+      <div class="step" id="customs-step"><div class="dot">7</div><div><h3 id="customs-title">US Customs Clearance</h3><p id="customs-description">Import documentation review and customs processing.</p></div><div class="when" id="customs-date">Dec 15–16</div></div>
+      <div class="step"><div class="dot">8</div><div><h3>Domestic Transit to Florida</h3><p>Shipment released for onward transportation.</p></div><div class="when">Dec 17–18</div></div>
+      <div class="step"><div class="dot">9</div><div><h3>Out for Final Delivery</h3><p>Shipment reaches the destination delivery facility.</p></div><div class="when">Dec 19</div></div>
+    </section>
+<div class="actions"><button class="btn" onclick="replay()">Update tracking</button><button class="btn secondary" onclick="location.reload()">Refresh view</button></div>
+  </main>
+</div>
+<script>
+const shipmentDate = new Date('2026-12-04T00:00:00');
+const deliveryDate = new Date('2026-12-19T23:59:59');
+
+function startDateBasedTracking() {
+  const now = new Date();
+  const steps = [...document.querySelectorAll('.step')];
+  const cancellationDate = new Date('2026-12-15T00:00:00');
+  const isCancelled = now >= cancellationDate;
+  if (isCancelled) {
+    document.getElementById('customs-title').textContent = 'Parcel Cancelled';
+    document.getElementById('customs-description').textContent = 'The shipment status has changed to cancelled.';
+    document.getElementById('customs-date').textContent = 'Dec 15';
+    // A cancelled parcel does not continue through the later delivery milestones.
+    steps.slice(7).forEach(step => { step.style.display = 'none'; });
+  }
+  const totalDays = Math.max(1, Math.ceil((deliveryDate - shipmentDate) / 86400000));
+  const elapsedDays = Math.max(0, Math.floor((now - shipmentDate) / 86400000));
+  const progress = Math.min(100, Math.max(0, Math.round((elapsedDays / totalDays) * 100)));
+
+  // Each milestone becomes active when its scheduled date range begins.
+  const milestones = [
+    new Date('2026-12-04T00:00:00'),
+    new Date('2026-12-05T00:00:00'),
+    new Date('2026-12-06T00:00:00'),
+    new Date('2026-12-07T00:00:00'),
+    new Date('2026-12-10T00:00:00'),
+    new Date('2026-12-13T00:00:00'),
+    new Date('2026-12-15T00:00:00'),
+    new Date('2026-12-17T00:00:00'),
+    new Date('2026-12-19T00:00:00')
+  ];
+
+  let activeIndex = 0;
+  milestones.forEach((date, index) => {
+    if (now >= date) activeIndex = index;
+  });
+  if (isCancelled) activeIndex = 6;
+
+  steps.forEach((step, index) => {
+    if (isCancelled && index > 6) return;
+    step.classList.toggle('done', index < activeIndex);
+    step.classList.toggle('active', index === activeIndex && now < deliveryDate);
+    const dot = step.querySelector('.dot');
+    if (index < activeIndex) dot.textContent = '✓';
+    else dot.textContent = String(index + 1);
+  });
+
+  // Use elapsed calendar days for the progress display, not a looping animation.
+  document.getElementById('fill').style.width = progress + '%';
+  document.getElementById('percent').textContent = isCancelled ? 'Cancelled' : progress + '%';
+
+  if (isCancelled) {
+    document.getElementById('fill').style.width = '70%';
+    document.getElementById('fill').style.background = '#dc2626';
+    document.getElementById('customs-step').classList.add('active');
+    document.getElementById('customs-step').classList.remove('done');
+    document.querySelector('#customs-step .dot').textContent = '!';
+    return;
+  }
+
+  if (now >= deliveryDate) {
+    steps.forEach(step => {
+      step.classList.add('done');
+      step.classList.remove('active');
+      step.querySelector('.dot').textContent = '✓';
+    });
+    document.getElementById('fill').style.width = '100%';
+    document.getElementById('percent').textContent = '100%';
+  }
+}
+
+function replay() {
+  // Recalculate from today's date; the tracking state never fast-forwards artificially.
+  startDateBasedTracking();
+}
+window.addEventListener('DOMContentLoaded', startDateBasedTracking);
+</script>
+</body>
+</html>
