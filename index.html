@@ -1,123 +1,144 @@
-<!DOCTYPE html>
-<html lang="bn">
+<!doctype html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shipment Tracking</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shipment Tracking | BD-FL-041226</title>
 <style>
-  :root { --bg:#f4f6f9; --card:#fff; --ink:#1c2430; --muted:#6b7686; --accent:#1f6feb; --ok:#1a7f37; --line:#dde3ea; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family: "Noto Sans Bengali","Hind Siliguri",system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); }
-  header { background:var(--ink); color:#fff; padding:28px 20px; text-align:center; }
-  header h1 { margin:0 0 6px; font-size:1.8rem; }
-  header p { margin:0; color:#c5cdd8; }
-  main { max-width:720px; margin:-24px auto 40px; padding:0 16px; }
-  .card { background:var(--card); border-radius:12px; box-shadow:0 2px 10px rgba(0,0,0,.06); padding:22px; margin-bottom:18px; }
-  form { display:flex; gap:10px; flex-wrap:wrap; }
-  input { flex:1; min-width:200px; padding:12px 14px; font-size:1rem; border:1px solid var(--line); border-radius:8px; }
-  input:focus { outline:2px solid var(--accent); border-color:transparent; }
-  button { padding:12px 22px; font-size:1rem; background:var(--accent); color:#fff; border:0; border-radius:8px; cursor:pointer; }
-  button:hover { filter:brightness(1.08); }
-  .hint { color:var(--muted); font-size:.9rem; margin-top:10px; }
-  .hint code { background:#eef2f6; padding:2px 6px; border-radius:4px; cursor:pointer; }
-  .error { color:#b42318; }
-  .summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:14px 0 4px; }
-  .summary div { background:#f7f9fb; border-radius:8px; padding:10px 12px; }
-  .summary span { display:block; color:var(--muted); font-size:.8rem; }
-  .summary b { font-size:.98rem; }
-  .badge { display:inline-block; padding:4px 10px; border-radius:999px; font-size:.85rem; background:#ddf4e4; color:var(--ok); font-weight:600; }
-  .badge.transit { background:#dbe9ff; color:var(--accent); }
-  .timeline { list-style:none; margin:18px 0 0; padding:0; }
-  .timeline li { position:relative; padding:0 0 18px 28px; border-left:2px solid var(--line); margin-left:8px; }
-  .timeline li:last-child { border-left-color:transparent; }
-  .timeline li::before { content:""; position:absolute; left:-8px; top:2px; width:14px; height:14px; border-radius:50%; background:#fff; border:2px solid var(--line); }
-  .timeline li.done::before { background:var(--ok); border-color:var(--ok); }
-  .timeline li.current::before { background:var(--accent); border-color:var(--accent); }
-  .timeline .t { color:var(--muted); font-size:.85rem; }
-  footer { text-align:center; color:var(--muted); font-size:.85rem; padding-bottom:30px; }
+:root{--navy:#14243a;--blue:#2563eb;--muted:#718096;--line:#e5ebf2;--bg:#f3f6fb;--red:#c83b48;--redbg:#fff0f1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Arial,sans-serif;color:var(--navy);padding:30px 16px}
+.shell{max-width:720px;margin:0 auto}.preview-label{font-size:11px;font-weight:800;letter-spacing:.14em;color:#7b8798;margin:0 0 12px 5px}
+.email{background:#fff;border:1px solid #e7edf4;border-radius:18px;overflow:hidden;box-shadow:0 16px 50px #20334c12}
+.header{padding:23px 30px;background:#10233d;color:white;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:850;letter-spacing:.12em;font-size:12px}.tag{font-size:10px;border:1px solid #ffffff45;padding:7px 10px;border-radius:30px;color:#dce8fb}
+.content{padding:34px 30px 30px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.13em;color:var(--blue);margin:0 0 12px}
+h1{font-size:28px;line-height:1.2;margin:0 0 12px;letter-spacing:-.03em}.intro{font-size:14px;line-height:1.7;color:#65748a;margin:0;max-width:560px}
+.summary{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0}
+.cell{background:#f6f8fb;border:1px solid #edf1f6;border-radius:12px;padding:14px}.cell span{display:block;color:var(--muted);font-size:11px;margin-bottom:6px}.cell strong{font-size:14px}
+.route{border:1px solid var(--line);border-radius:13px;padding:17px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}
+.place small{display:block;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.12em;margin-bottom:5px}.place b{font-size:14px}.arrow{color:var(--blue);font-size:22px}
+.cta{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:var(--blue);color:white;font-size:14px;font-weight:800;padding:14px 22px;border-radius:10px;box-shadow:0 7px 16px #2563eb2c;cursor:pointer;border:0}
+.cta:hover{background:#1d4ed8}.hint{font-size:11px;color:#8995a6;margin:13px 0 0}
+.footer{background:#f8fafc;border-top:1px solid #edf1f6;padding:18px 30px;color:#8a96a7;font-size:11px;line-height:1.6}
+.overlay{display:none;position:fixed;inset:0;background:#0b1729a8;z-index:10;padding:22px;align-items:center;justify-content:center}
+.overlay.open{display:flex}.modal{width:min(720px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:18px;box-shadow:0 25px 90px #0004;animation:pop .22s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.modal-head{padding:21px 25px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.modal-head h2{font-size:19px;margin:0}.close{border:0;background:#eef2f7;color:#40516a;width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer}
+.modal-body{padding:23px 25px}.track-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-bottom:18px}
+.route.compact{margin:0 0 19px;background:#f9fbfd}.status-banner{background:var(--redbg);border:1px solid #ffd9dd;color:#a72c39;border-radius:12px;padding:13px 15px;margin:0 0 22px}
+.status-banner strong{display:block;font-size:13px;margin-bottom:4px}.status-banner span{font-size:12px;line-height:1.5}
+.progress-head{display:flex;justify-content:space-between;font-size:12px;font-weight:800;margin:0 0 9px}.bar{height:8px;background:#e9eef5;border-radius:20px;overflow:hidden}.bar>div{height:100%;width:0;background:linear-gradient(90deg,#2563eb,#69a5ff);transition:width .5s}
+.timeline{margin-top:24px}.step{display:grid;grid-template-columns:29px 1fr auto;gap:12px;position:relative;padding-bottom:21px;opacity:.48}.step:not(:last-child):before{content:"";position:absolute;left:13px;top:28px;height:calc(100% - 20px);width:2px;background:#e1e8f0}
+.dot{height:28px;width:28px;border:2px solid #cbd5e1;border-radius:50%;display:grid;place-items:center;font-size:11px;background:white;z-index:1}
+.step.done,.step.active{opacity:1}.step.done .dot{border-color:#71c99c;background:#eaf8f0;color:#168452}.step.active .dot{border-color:var(--blue);color:var(--blue);box-shadow:0 0 0 4px #eaf1ff}
+.step.cancelled{opacity:1}.step.cancelled .dot{border-color:var(--red);background:var(--redbg);color:var(--red)}
+.step h3{font-size:13px;margin:2px 0 4px}.step p{font-size:11px;line-height:1.5;color:var(--muted);margin:0}.date{font-size:10px;color:var(--muted);white-space:nowrap;padding-top:5px}
+.modal-foot{border-top:1px solid var(--line);padding:14px 25px;color:#8a96a7;font-size:10px}
+@media(max-width:560px){body{padding:15px 10px}.header{padding:19px 20px}.content{padding:27px 20px}.footer{padding:16px 20px}h1{font-size:24px}.summary{gap:8px}.cell{padding:12px}.modal-body{padding:19px 17px}.modal-head{padding:17px}.date{font-size:9px}}
+
+
+/* Standalone tracking view: preserve the original email tracking modal design. */
+body{padding:30px 16px;background:var(--bg)}
+.shell{max-width:720px;margin:0 auto}
+.modal{width:100%;max-height:none;overflow:visible;animation:none}
+.modal-head{border-radius:18px 18px 0 0}
+.modal-foot{border-radius:0 0 18px 18px}
+.tracking-disclosure{padding:12px 25px 16px;border-top:1px solid var(--line);font-size:10px;line-height:1.55;color:#8a96a7}
+@media(max-width:560px){body{padding:15px 10px}.tracking-disclosure{padding:12px 17px 15px}}
 </style>
 </head>
 <body>
-<header>
-  <h1>📦 Shipment Tracking</h1>
-  <p>ট্র্যাকিং নম্বর দিয়ে আপনার পার্সেলের অবস্থা দেখুন</p>
-</header>
-
-<main>
-  <div class="card">
-    <form id="f">
-      <input id="q" placeholder="ট্র্যাকিং নম্বর লিখুন (যেমন: ST1001)" autocomplete="off" required>
-      <button type="submit">ট্র্যাক করুন</button>
-    </form>
-    <div class="hint">ডেমো নম্বর: <code>ST1001</code> <code>ST1002</code> <code>ST1003</code></div>
-  </div>
-  <div id="out"></div>
-</main>
-
-<footer>ডেমো সংস্করণ — এখানে দেখানো সব তথ্য নমুনা ডেটা।</footer>
-
+<div class="shell">
+  <section class="modal tracking-page" aria-labelledby="modalTitle">
+    <header class="modal-head"><h2 id="modalTitle">Shipment Tracking Details</h2></header>
+    <div class="modal-body">
+      <div class="track-meta"><span>Tracking reference: <strong>BD-FL-041226</strong></span><span id="todayLabel"></span></div>
+      <section class="route compact">
+        <div class="place"><small>FROM</small><b>🇧🇩 Bangladesh</b></div><div class="arrow">✈</div>
+        <div class="place" style="text-align:right"><small>TO</small><b>🇺🇸 Florida, USA</b></div>
+      </section>
+      <div class="status-banner" id="statusBanner"><strong id="statusTitle">Shipment in transit</strong><span id="statusText">Your shipment is progressing through the international delivery network.</span></div>
+      <div class="progress-head"><span>Shipment progress</span><span id="percent">0%</span></div>
+      <div class="bar"><div id="fill"></div></div>
+      <section class="timeline" id="timeline">
+        <div class="step"><div class="dot">1</div><div><h3>Shipment Picked Up</h3><p>Package collected from the sender in Bangladesh.</p></div><div class="date">Dec 4</div></div>
+        <div class="step"><div class="dot">2</div><div><h3>Origin Facility Processing</h3><p>Shipment received and processed at the origin facility.</p></div><div class="date">Dec 5</div></div>
+        <div class="step"><div class="dot">3</div><div><h3>Export Documentation</h3><p>Export paperwork prepared for international dispatch.</p></div><div class="date">Dec 6</div></div>
+        <div class="step"><div class="dot">4</div><div><h3>Departed from Bangladesh</h3><p>Shipment handed over for international transportation.</p></div><div class="date">Dec 7–9</div></div>
+        <div class="step"><div class="dot">5</div><div><h3>International Transit</h3><p>Shipment moving through the international transit network.</p></div><div class="date">Dec 10–12</div></div>
+        <div class="step"><div class="dot">6</div><div><h3>Arrived in the United States</h3><p>Shipment received at the US entry facility.</p></div><div class="date">Dec 13–14</div></div>
+        <div class="step" id="customsStep"><div class="dot">7</div><div><h3 id="customsTitle">US Customs Clearance</h3><p id="customsDescription">Shipment is scheduled for import customs review and processing.</p></div><div class="date">Dec 15–16</div></div>
+        <div class="step"><div class="dot">8</div><div><h3>Domestic Transit to Florida</h3><p>Shipment released for onward transportation.</p></div><div class="date">Dec 17–18</div></div>
+        <div class="step"><div class="dot">9</div><div><h3>Final Delivery</h3><p>Shipment reaches the destination delivery address.</p></div><div class="date">Dec 19</div></div>
+      </section>
+    </div>
+    <div class="tracking-disclosure">This page shows a scheduled shipment timeline and is not connected to a carrier&apos;s live tracking or scan system.</div>
+  </section>
+</div>
 <script>
-const shipments = {
-  ST1001: { from:"ঢাকা", to:"চট্টগ্রাম", weight:"২.৫ কেজি", eta:"১০ ডিসেম্বর ২০২৬", status:"পথে আছে", delivered:false,
-    events:[
-      ["০৭ ডিসেম্বর, সকাল ১০:১৫","পার্সেল বুক করা হয়েছে — ঢাকা"],
-      ["০৭ ডিসেম্বর, বিকাল ৪:৪০","ঢাকা সর্টিং সেন্টারে পৌঁছেছে"],
-      ["০৮ ডিসেম্বর, সকাল ৭:০৫","চট্টগ্রামের উদ্দেশে রওনা হয়েছে"],
-      ["—","চট্টগ্রাম হাবে পৌঁছাবে"],
-      ["—","ডেলিভারি"]
-    ], step:2 },
-  ST1002: { from:"সিলেট", to:"ঢাকা", weight:"১ কেজি", eta:"০৬ ডিসেম্বর ২০২৬", status:"ডেলিভারি সম্পন্ন", delivered:true,
-    events:[
-      ["০৪ ডিসেম্বর, দুপুর ১২:০০","পার্সেল বুক করা হয়েছে — সিলেট"],
-      ["০৪ ডিসেম্বর, রাত ৯:৩০","ঢাকার উদ্দেশে রওনা হয়েছে"],
-      ["০৫ ডিসেম্বর, সকাল ১১:২০","ঢাকা হাবে পৌঁছেছে"],
-      ["০৬ ডিসেম্বর, সকাল ১০:০০","ডেলিভারির জন্য বের হয়েছে"],
-      ["০৬ ডিসেম্বর, দুপুর ১:৪৫","ডেলিভারি সম্পন্ন"]
-    ], step:4 },
-  ST1003: { from:"খুলনা", to:"রাজশাহী", weight:"৪ কেজি", eta:"১১ ডিসেম্বর ২০২৬", status:"বুক করা হয়েছে", delivered:false,
-    events:[
-      ["০৮ ডিসেম্বর, সকাল ৯:১০","পার্সেল বুক করা হয়েছে — খুলনা"],
-      ["—","সর্টিং সেন্টারে পৌঁছাবে"],
-      ["—","রাজশাহীর উদ্দেশে রওনা"],
-      ["—","ডেলিভারি"]
-    ], step:0 }
-};
 
-const out = document.getElementById("out");
-const q = document.getElementById("q");
+const milestones = [
+  new Date('2026-12-04T00:00:00'),
+  new Date('2026-12-05T00:00:00'),
+  new Date('2026-12-06T00:00:00'),
+  new Date('2026-12-07T00:00:00'),
+  new Date('2026-12-10T00:00:00'),
+  new Date('2026-12-13T00:00:00'),
+  new Date('2026-12-15T00:00:00'),
+  new Date('2026-12-17T00:00:00'),
+  new Date('2026-12-19T00:00:00')
+];
+function updateTracking(){
+  const now = new Date();
+  const steps = [...document.querySelectorAll('.step')];
+  const start = milestones[0];
+  const cancellationDate = milestones[6];
+  const total = 15;
+  const elapsed = Math.max(0, Math.floor((now-start)/86400000));
+  const progress = Math.min(100, Math.round(elapsed/total*100));
+  let active = 0;
+  milestones.forEach((d,i)=>{if(now>=d) active=i;});
+  steps.forEach((s,i)=>{
+    s.classList.remove('done','active','cancelled');
+    if(i<active) s.classList.add('done');
+    if(i===active && now<cancellationDate) s.classList.add('active');
+    const dot=s.querySelector('.dot');
+    if(i<active) dot.textContent='✓';
+    else dot.textContent=String(i+1);
+  });
 
-function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
-
-function show(id){
-  id = id.trim().toUpperCase();
-  const s = shipments[id];
-  if(!s){
-    out.innerHTML = `<div class="card error">“${esc(id)}” নম্বরে কোনো শিপমেন্ট পাওয়া যায়নি। নম্বরটি আবার দেখে নিন।</div>`;
-    return;
+  const customsStep = document.getElementById('customsStep');
+  const customsTitle = document.getElementById('customsTitle');
+  const customsDescription = document.getElementById('customsDescription');
+  if(now>=cancellationDate){
+    customsTitle.textContent='Parcel Cancelled';
+    customsDescription.textContent='This parcel has been cancelled and will not proceed to final delivery.';
+    customsStep.classList.add('cancelled','active');
+    customsStep.querySelector('.dot').textContent='!';
+  }else{
+    customsTitle.textContent='US Customs Clearance';
+    customsDescription.textContent='Shipment is scheduled for import customs review and processing.';
   }
-  const items = s.events.map((e,i)=>{
-    const cls = s.delivered || i < s.step ? "done" : (i === s.step ? "current" : "");
-    return `<li class="${cls}"><div>${e[1]}</div><div class="t">${e[0]}</div></li>`;
-  }).join("");
-  out.innerHTML = `<div class="card">
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-      <h2 style="margin:0;font-size:1.2rem">ট্র্যাকিং নম্বর: ${id}</h2>
-      <span class="badge ${s.delivered ? "" : "transit"}">${s.status}</span>
-    </div>
-    <div class="summary">
-      <div><span>যেখান থেকে</span><b>${s.from}</b></div>
-      <div><span>গন্তব্য</span><b>${s.to}</b></div>
-      <div><span>ওজন</span><b>${s.weight}</b></div>
-      <div><span>${s.delivered ? "ডেলিভারির তারিখ" : "সম্ভাব্য ডেলিভারি"}</span><b>${s.eta}</b></div>
-    </div>
-    <ul class="timeline">${items}</ul>
-  </div>`;
-}
 
-document.getElementById("f").addEventListener("submit", e => { e.preventDefault(); show(q.value); });
-document.querySelectorAll(".hint code").forEach(c => c.addEventListener("click", () => { q.value = c.textContent; show(c.textContent); }));
-const p = new URLSearchParams(location.search).get("id");
-if(p){ q.value = p; show(p); }
+  const shownProgress = now>=cancellationDate ? Math.min(progress,73) : progress;
+  document.getElementById('fill').style.width=shownProgress+'%';
+  document.getElementById('percent').textContent=shownProgress+'%';
+  document.getElementById('todayLabel').textContent='As of '+now.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+  if(now>=cancellationDate){
+    document.getElementById('statusTitle').textContent='Parcel Cancelled';
+    document.getElementById('statusText').textContent='This parcel has been cancelled. The shipment will not continue to the final delivery stage.';
+  }else{
+    document.getElementById('statusTitle').textContent='Shipment in transit';
+    document.getElementById('statusText').textContent='Your shipment is progressing through the international delivery network.';
+  }
+}
+function openTracking(){updateTracking();document.getElementById('overlay').classList.add('open');document.body.style.overflow='hidden';}
+function closeTracking(){document.getElementById('overlay').classList.remove('open');document.body.style.overflow='';}
+function backdropClose(e){if(e.target.id==='overlay')closeTracking();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeTracking();});
+updateTracking();
+
 </script>
 </body>
 </html>
